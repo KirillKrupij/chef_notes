@@ -38,26 +38,11 @@ class WelcomeScreen extends StatelessWidget {
                         type: CNHODContinueButtonColorType.white,
                       ),
                       const SizedBox(height: chnokDefaultPadding / 2),
-                      const Row(
-                        children: [
-                          Expanded(
-                            child: CNHODContinueButton(
-                              onTap: chefNSupport,
-                              name: 'Support Form',
-                              fontWeight: FontWeight.w500,
-                              type: CNHODContinueButtonColorType.light,
-                            ),
-                          ),
-                          SizedBox(width: chnokDefaultPadding / 2),
-                          Expanded(
-                            child: CNHODContinueButton(
-                              onTap: chefNPrivacy,
-                              name: 'Privacy Policy',
-                              fontWeight: FontWeight.w500,
-                              type: CNHODContinueButtonColorType.light,
-                            ),
-                          ),
-                        ],
+                      const CNHODContinueButton(
+                        onTap: chefNPrivacy,
+                        name: 'Privacy Policy',
+                        fontWeight: FontWeight.w500,
+                        type: CNHODContinueButtonColorType.light,
                       ),
                     ],
                   ),

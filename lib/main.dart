@@ -19,10 +19,6 @@ void chefNTerms() {
   launchUrl(Uri.parse(AppConfig.termsOfUseUrl));
 }
 
-void chefNSupport() {
-  launchUrl(Uri.parse(AppConfig.supportFormUrl));
-}
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(

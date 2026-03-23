@@ -61,7 +61,6 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
 
-                  const _Item(name: 'Support Form', onTap: chefNSupport),
                   const _Item(name: 'Privacy Policy', onTap: chefNPrivacy),
                 ],
               ),

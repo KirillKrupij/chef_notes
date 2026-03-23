@@ -1,9 +1,9 @@
-// This is a basic Flutter widget test.
+// Базовый тест виджета для приложения Chef Note.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Для взаимодействия с виджетом в тесте используйте WidgetTester
+// из пакета flutter_test. Например, можно отправлять нажатия и жесты прокрутки.
+// Также можно использовать WidgetTester для поиска дочерних виджетов в дереве виджетов,
+// чтения текста и проверки значений свойств виджетов.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,20 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:chef_note_1516/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Приложение запускается без ошибок', (WidgetTester tester) async {
+    // Создаем приложение и запускаем кадр.
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Даем время для инициализации.
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Проверяем, что MaterialApp присутствует (может быть несколько из-за вложенности).
+    expect(find.byType(MaterialApp), findsAtLeast(1));
   });
 }
