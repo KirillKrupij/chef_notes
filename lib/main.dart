@@ -9,29 +9,18 @@ import 'data/styles.dart';
 import 'services/db/db_controller.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'config.dart';
 
-chefNPrivacy() {
-  launchUrl(
-    Uri.parse(
-      'https://doc-hosting.flycricket.io/my-chef-note-recipe-trace-privacy-policy/e2ee84ee-938c-4d16-bc59-30208b429608/privacy',
-    ),
-  );
+void chefNPrivacy() {
+  launchUrl(Uri.parse(AppConfig.privacyPolicyUrl));
 }
 
-chefNTerms() {
-  launchUrl(
-    Uri.parse(
-      'https://doc-hosting.flycricket.io/my-chef-note-recipe-trace-terms-of-use/229d8aa1-5596-4b32-afca-8d45fe5f1776/terms',
-    ),
-  );
+void chefNTerms() {
+  launchUrl(Uri.parse(AppConfig.termsOfUseUrl));
 }
 
-chefNSupport() {
-  launchUrl(
-    Uri.parse(
-      'https://tally.so/r/LZPRAv',
-    ),
-  );
+void chefNSupport() {
+  launchUrl(Uri.parse(AppConfig.supportFormUrl));
 }
 
 Future<void> main() async {
@@ -44,7 +33,7 @@ Future<void> main() async {
 
   OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
 
-  OneSignal.initialize("a74e168c-8442-454e-b45c-ecf67e9f0e7a");
+  OneSignal.initialize(AppConfig.onesignalAppId);
 
   OneSignal.Notifications.requestPermission(false);
 

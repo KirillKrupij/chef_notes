@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pull_down_button/pull_down_button.dart';
@@ -61,14 +60,32 @@ class CHNODImageInput extends StatelessWidget {
                     itemBuilder: (context) {
                       return [
                         PullDownMenuHeader(
-                          onTap: () async {
-                            XFile? image = await ImagePicker().pickImage(
-                              source: ImageSource.camera,
-                            );
-                            if (image != null) {
-                              Uint8List imageData = await image.readAsBytes();
-                              controller.value = value..add(imageData);
-                            }
+                          onTap: () {
+                            final scaffoldContext = context;
+                            () async {
+                              try {
+                                XFile? image = await ImagePicker().pickImage(
+                                  source: ImageSource.camera,
+                                );
+                                if (image != null) {
+                                  Uint8List imageData = await image
+                                      .readAsBytes();
+                                  controller.value = value..add(imageData);
+                                }
+                              } catch (e) {
+                                if (!scaffoldContext.mounted) return;
+                                ScaffoldMessenger.of(
+                                  scaffoldContext,
+                                ).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Failed to capture image: $e',
+                                    ),
+                                    duration: const Duration(seconds: 2),
+                                  ),
+                                );
+                              }
+                            }();
                           },
                           title: 'Take a Photo',
                           leadingBuilder: (context, constraints) {
@@ -76,14 +93,30 @@ class CHNODImageInput extends StatelessWidget {
                           },
                         ),
                         PullDownMenuHeader(
-                          onTap: () async {
-                            XFile? image = await ImagePicker().pickImage(
-                              source: ImageSource.gallery,
-                            );
-                            if (image != null) {
-                              Uint8List imageData = await image.readAsBytes();
-                              controller.value = value..add(imageData);
-                            }
+                          onTap: () {
+                            final scaffoldContext = context;
+                            () async {
+                              try {
+                                XFile? image = await ImagePicker().pickImage(
+                                  source: ImageSource.gallery,
+                                );
+                                if (image != null) {
+                                  Uint8List imageData = await image
+                                      .readAsBytes();
+                                  controller.value = value..add(imageData);
+                                }
+                              } catch (e) {
+                                if (!scaffoldContext.mounted) return;
+                                ScaffoldMessenger.of(
+                                  scaffoldContext,
+                                ).showSnackBar(
+                                  SnackBar(
+                                    content: Text('Failed to pick image: $e'),
+                                    duration: const Duration(seconds: 2),
+                                  ),
+                                );
+                              }
+                            }();
                           },
                           title: 'Pick From a Library',
                           leadingBuilder: (context, constraints) {

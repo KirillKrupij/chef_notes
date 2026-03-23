@@ -18,27 +18,31 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      CHEFNAppController appController = context.read<CHEFNAppController>();
-
-      SharedPreferences preferences = await SharedPreferences.getInstance();
-
-      chefNAppController.sink.add(
-        appController.copyWith(
-          notifyOn: preferences.getBool('chefNNots') ?? true,
-          currency: preferences.getInt('currency') ?? 0,
-        ),
-      );
-
-      Navigator.pushReplacement(
-        context,
-        CupertinoPageRoute(
-          builder: (context) => const WelcomeScreen(),
-        ),
-      );
-    });
-
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      final navigatorContext = context;
+      () async {
+        CHEFNAppController appController = navigatorContext
+            .read<CHEFNAppController>();
+
+        SharedPreferences preferences = await SharedPreferences.getInstance();
+
+        chefNAppController.sink.add(
+          appController.copyWith(
+            notifyOn: preferences.getBool('chefNNots') ?? true,
+            currency: preferences.getInt('currency') ?? 0,
+          ),
+        );
+
+        if (!navigatorContext.mounted) return;
+        Navigator.pushReplacement(
+          navigatorContext,
+          CupertinoPageRoute(
+            builder: (context) => const WelcomeScreen(),
+          ),
+        );
+      }();
+    });
   }
 
   @override

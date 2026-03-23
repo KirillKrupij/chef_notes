@@ -59,7 +59,7 @@ class CNHOAppTheme {
       ),
     ),
     dividerTheme: DividerThemeData(
-      color: chnokPromptTextColor.withOpacity(0.2),
+      color: chnokPromptTextColor.withAlpha(51), // 0.2 opacity ≈ 51/255
     ),
     colorScheme: ColorScheme.fromSwatch(
       cardColor: chnokLightCardColor,
